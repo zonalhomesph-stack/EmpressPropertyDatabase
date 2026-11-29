@@ -303,7 +303,7 @@ const M2=[
 {q:"Sa Step 2, sabihin sa buyer na kasama na ang reservation fee sa downpayment.",o:TF,a:0,tf:1,e:"Tama. \"Kasama na ang ₱12,000 na reservation, kaya ₱99,400 na lang ang babayaran.\""}]}
 ];
 /* ===== Google Sheet tracking (Apps Script web app) ===== */
-const SHEET_URL="";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzmkIKpWLXJHw2FLqJUu1S8IGYaApXyh9NptvfjQzKkB4KBU5DtauWFv08qq8-0f5ce/exec";
 function devId(){try{let d=localStorage.getItem("etg-dev");if(!d){d=Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("etg-dev",d)}return d}catch(e){return""}}
 function track(ev,data){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({ev,agent,device:devId(),time:new Date().toISOString(),...data})})}catch(e){}}
 let attempts={};
