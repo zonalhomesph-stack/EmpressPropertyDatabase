@@ -163,58 +163,188 @@ A9:"<b>MALI.</b> Ang reservation ay <b>SIMULA PA LANG</b>. Kasama pa rin ang age
 A10:"<b>TAMA.</b> Ibayad lang ang reservation fee sa <b>OFFICIAL ACCOUNT o PAYMENT CHANNEL ng DEVELOPER</b>, at laging humingi ng <b>OFFICIAL RECEIPT</b>.<br><br>💡 Pinoprotektahan nito ang <b>buyer laban sa SCAM</b>, at ang <b>agent laban sa problema sa RECORDS</b>. <b>Huwag tumanggap ng bayad sa personal account.</b>"};
 L.forEach(l=>l.qs.forEach((q,k)=>{const e=EXP[l.name[0]+(k+1)];if(e)q.e=e}));
 const app=document.getElementById("app");
-const KEY="etg-progress";
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");agent=d.agent||"";unlocked=d.unlocked||0;passed=d.passed||[];if(d.v!==2){passed=passed.map(i=>i+1);unlocked=0;save()}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:2,agent,unlocked,passed}))}catch(e){}}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function nameScreen(){app.innerHTML=`<p class="tag">TEAM EMPRESS</p><h1>Empress Academy</h1><p class="sub">Ilagay ang pangalan mo para masimulan ang training.</p><input id="nm" placeholder="Buong pangalan" style="width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:12px"><button class="btn" id="go">Simulan</button>`;
-const nm=document.getElementById("nm");nm.focus();const go=()=>{const v=nm.value.trim();if(!v){nm.focus();return}agent=v;save();home()};document.getElementById("go").onclick=go;nm.onkeydown=e=>{if(e.key==="Enter")go()}}
 let agent="",unlocked=0,passed=[],cur=null,idx=0,score=0,miss=[],items=[],answered=false;
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function prep(q){if(q.tf)return{...q,opts:q.o.map((t,i)=>({t,c:i===q.a}))};return{...q,opts:sh(q.o.map((t,i)=>({t,c:i===q.a})))}}
-function home(){cur=null;
-let h=`<p class="tag">TEAM EMPRESS</p><h1>Empress Academy</h1><p class="sub">Agent: <b>${esc(agent)}</b> · <a href="#" id="chg" style="color:var(--pri)">palitan</a></p><p class="sub">Start with Module 1, then the three levels. Score a perfect score to unlock the next one, and finish everything to earn your Certificate of Completion.</p><div class="levels">`;
-L.forEach((l,i)=>{const lock=i>unlocked,done=passed.includes(i);
-h+=`<button class="lv ${done?"done":""}" ${lock?"disabled":""} data-i="${i}"><span><b>${l.name}${l.title?": "+l.title:""}</b><small>${l.desc}</small></span><span class="st">${done?"Perfect ✓":lock?"Naka-lock":"Simulan"}</span></button>`});
-h+="</div>";
-if(passed.length===L.length)h+=`<div class="exp"><b>Congratulations!</b> Tapos mo na ang buong training. <button class="btn" id="cv" style="margin-top:10px">Tingnan ang certificate</button></div>`;
+const M2=[
+{name:"Ep 1 · Kilalanin ang Computation Sheet",vid:"videos/Ep1_Kilalanin_ang_Computation_Sheet.mp4",qs:[
+{q:"Ilan ang pangunahing bahagi ng computation sheet?",o:["Dalawa","Tatlo","Apat","Lima"],a:1,e:"Tatlo: property details, equity, at loan."},
+{q:"Alin ang tatlong bahagi ng computation sheet?",o:["Promo, discount, at mga freebies","Property details, equity, at loan","Reservation fee, titulo, at turnover","Developer, agent, at buyer"],a:1,e:"Property details (ano ang binibili), equity (babayaran bago mag-loan), at loan (monthly at kailangang income)."},
+{q:"Sa sample, ano ang ibig sabihin ng \"Lot Area: 50 sqm\"?",o:["Laki ng loob ng bahay","Laki ng lupa ng unit","Laki ng buong phase","Laki ng garahe at bakuran"],a:1,e:"Lot area = laki ng lupa. Floor area = laki ng loob ng bahay."},
+{q:"Sa sample, ano ang ibig sabihin ng \"Floor Area: 44 sqm\"?",o:["Laki ng loob ng bahay","Laki ng lupa ng unit","Laki ng kalsada sa harap","Laki ng lote ng kapitbahay"],a:0,e:"Floor area = laki ng loob ng bahay, 44 sqm sa sample."},
+{q:"Aling financing ang galing sa gobyerno, kadalasang mas mababa ang interest, at puwedeng hanggang 30 years?",o:["Bank financing","In-house financing","Pag-IBIG","Spot cash"],a:2,e:"Pag-IBIG. Kailangan lang na Pag-IBIG member ang buyer."},
+{q:"Ano ang karaniwang katangian ng bank financing?",o:["Direkta sa developer ang buwanang bayad","Mabilis, pero mahigpit sa income","Galing sa gobyerno ang pondo ng loan","Walang interest sa unang dalawang taon"],a:1,e:"Kadalasang mas mabilis ang process sa bangko, pero mas mahigpit sa requirements at income."},
+{q:"Ano ang karaniwang katangian ng in-house financing?",o:["Pinakamababa ang interest sa lahat","Kailangang Pag-IBIG member ang buyer","Madaling ma-approve, pero mas mataas ang interest","Laging 30 years ang term, kahit anong edad ng buyer"],a:2,e:"Direkta sa developer ang bayad. Mas madaling ma-approve, pero kadalasang mas mataas ang interest at mas maikli ang term."},
+{q:"Anong interest rate ang ginamit sa sample sheet?",o:["4.52%","6.250%","6.500%","35%"],a:1,e:"6.250% (Pag-IBIG). Ang 4.52% ay ang downpayment percentage."},
+{q:"Aling townhouse unit ang nasa kanto ng kalye at kadalasang pinakamataas ang presyo?",o:["Inner unit","End unit","Corner unit","Middle unit"],a:2,e:"Corner unit: nasa kanto, kadalasang mas malaki ang lote. Inner unit ang kadalasang pinaka-affordable."},
+{q:"Bakit kailangang siguraduhin na tama ang sheet na hawak mo?",o:["Iba-iba ang presyo ng inner, end, at corner","Pare-pareho naman ang lahat ng sheet","Para mas mabilis matapos ang reservation","Bawal ipakita ang sheet hangga't hindi pa nagre-reserve"],a:0,e:"Dahil magkakaiba ang presyo ng bawat unit type, magkakaiba rin ang computation sheet nila."}]},
 
-app.innerHTML=h;const cv=document.getElementById("cv");if(cv)cv.onclick=cert;document.getElementById("chg").onclick=e=>{e.preventDefault();agent="";unlocked=0;passed=[];save();nameScreen()};app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>start(+b.dataset.i))}
+{name:"Ep 2 · TCP, Magkano Lahat?",vid:"videos/Ep2_TCP_Magkano_Lahat.mp4",qs:[
+{q:"Ano ang ibig sabihin ng TCP?",o:["Total Cash Payment","Total Contract Price","Transfer Cost Price","Title Clearance Price"],a:1,e:"TCP = Total Contract Price, ang buong presyo ng property."},
+{q:"Magkano ang TCP sa sample?",o:["₱2,351,000","₱2,462,400","₱2,573,800","₱111,400"],a:1,e:"₱2,462,400. Ang ₱2,351,000 ay ang loan, at ang ₱111,400 ay ang equity."},
+{q:"Saan hinahati ang TCP?",o:["Reservation at titulo","Interest at penalty","Equity at loan","Downpayment at reservation"],a:2,e:"TCP = Equity + Loan."},
+{q:"Kanino binabayaran ng buyer ang equity o downpayment?",o:["Sa Pag-IBIG","Sa developer","Sa bangko ng buyer","Sa agent"],a:1,e:"Ang equity ay binabayaran sa developer."},
+{q:"Sino ang magfa-finance ng ₱2,351,000 sa sample?",o:["Ang developer","Ang agent","Ang Pag-IBIG","Ang buyer, cash"],a:2,e:"Ang loan na ₱2,351,000 ay ipa-finance sa Pag-IBIG."},
+{q:"Alin ang tamang formula?",o:["TCP = Loan − Equity","TCP = Equity + Loan","TCP = Equity × Loan","TCP = Loan ÷ Equity"],a:1,e:"TCP = Equity + Loan. ₱111,400 + ₱2,351,000 = ₱2,462,400."},
+{q:"TCP ay ₱1,800,000 at ₱90,000 ang equity. Magkano ang loan?",o:["₱1,890,000","₱1,710,000","₱1,800,000","₱1,620,000"],a:1,e:"₱1,800,000 − ₱90,000 = ₱1,710,000."},
+{q:"₱111,400 + ₱2,351,000 = ?",o:["₱2,462,400","₱2,451,400","₱2,239,600","₱2,562,400"],a:0,e:"₱2,462,400, ang TCP. Ganito mo iche-check kung tama ang sheet."},
+{q:"Pinagsama mo ang equity at loan, pero hindi nag-total sa TCP. Ano ang gagawin?",o:["Ituloy lang ang pag-explain sa buyer","Dagdagan ang loan para mag-total","I-double check ang sheet; may mali","Sabihing may discount ang buyer"],a:2,e:"Kung hindi nag-total, may mali sa sheet. I-double check bago ipakita sa buyer."},
+{q:"Babayaran ng buyer ang buong TCP nang isang bagsakan.",o:TF,a:1,tf:1,e:"Mali. Hinahati ito sa equity (sa developer) at loan (sa Pag-IBIG)."}]},
 
+{name:"Ep 3 · Downpayment at Reservation Fee",vid:"videos/Ep3_Downpayment_at_Reservation_Fee.mp4",qs:[
+{q:"Magkano ang downpayment sa sample?",o:["₱99,400","₱111,400","₱12,000","₱16,567"],a:1,e:"₱111,400. Ang ₱99,400 ay ang balance on DP pagkatapos ibawas ang reservation."},
+{q:"Ilang porsyento ng TCP ang downpayment sa sample?",o:["6.25%","35%","4.52%","10%"],a:2,e:"4.52%, mga 4.5% lang ng TCP."},
+{q:"Saan galing ang pambayad ng buyer sa downpayment?",o:["Sa loan ng Pag-IBIG","Sa sariling bulsa ng buyer","Sa commission ng agent na nagbenta","Sa subsidy ng developer"],a:1,e:"Ang downpayment ay babayaran ng buyer mula sa sariling bulsa."},
+{q:"Magkano ang reservation fee sa sample?",o:["₱20,000","₱9,940","₱12,000","₱111,400"],a:2,e:"₱12,000."},
+{q:"Para saan ang reservation fee?",o:["Bayad sa titulo ng property","Pang-hold o pang-reserve ng unit","Unang buwanang hulog sa Pag-IBIG loan","Processing fee ng agent"],a:1,e:"Ito ang unang bayad ng buyer para i-hold o i-reserve ang unit."},
+{q:"Ang reservation fee ay dagdag na bayad sa ibabaw ng downpayment.",o:TF,a:1,tf:1,e:"Mali. Kasama na ito sa downpayment, kaya ibinabawas."},
+{q:"Paano kinukuwenta ang balance on DP?",o:["Downpayment + reservation","TCP − downpayment","Downpayment − reservation","Loan − reservation"],a:2,e:"Balance on DP = Downpayment − Reservation fee. ₱111,400 − ₱12,000 = ₱99,400."},
+{q:"Downpayment ay ₱150,000 at ₱20,000 ang reservation. Magkano ang balance on DP?",o:["₱170,000","₱130,000","₱150,000","₱120,000"],a:1,e:"₱150,000 − ₱20,000 = ₱130,000."},
+{q:"Magkano ang balance on DP sa sample?",o:["₱123,400","₱111,400","₱87,400","₱99,400"],a:3,e:"₱111,400 − ₱12,000 = ₱99,400."},
+{q:"Ano ang balance on DP?",o:["Natitirang loan sa Pag-IBIG","Natitirang equity na babayaran pa","Sukli ng buyer mula sa developer pagkatapos","Discount mula sa developer"],a:1,e:"Ang balance on DP ay ang natitirang equity na babayaran pa ng buyer."}]},
+
+{name:"Ep 4 · RFO, OGC, NRFO",vid:"videos/Ep4_RFO_OGC_NRFO.mp4",qs:[
+{q:"Ano ang ibig sabihin ng RFO?",o:["Reserved for Owner Occupation","Ready for Occupancy","Ready for Offer","Released for Owner"],a:1,e:"RFO = Ready for Occupancy, 51–100% tapos na ang bahay."},
+{q:"Ilang buwan ang equity term ng RFO unit sa sample?",o:["9 months","10 months","6 months","12 months"],a:2,e:"RFO = 6 months."},
+{q:"Ano ang ibig sabihin ng OGC?",o:["Official Government Copy","Ongoing Construction","Owner Guaranteed Contract","Open Garage Corner"],a:1,e:"OGC = ongoing construction, 1–50% pa lang ang tapos."},
+{q:"Ilang buwan ang equity term ng OGC unit?",o:["6 months","9 months","10 months","12 months"],a:1,e:"OGC = 9 months."},
+{q:"Ang NRFO ay 0% pa lang ang tapos. Ilang buwan ang equity term nito?",o:["6 months","9 months","12 months","10 months"],a:3,e:"NRFO = 10 months."},
+{q:"Magkano ang monthly DP ng RFO sa sample?",o:["₱11,044","₱9,940","₱16,567","₱14,476"],a:2,e:"₱99,400 ÷ 6 = ₱16,567. Ang ₱14,476 ay amortization, hindi equity."},
+{q:"Sino o ano ang nagdedesisyon kung 6, 9, o 10 months ang equity term?",o:["Ang buyer","Ang status ng unit","Ang agent na humahawak","Ang Pag-IBIG"],a:1,e:"Unit status ang nagdedesisyon, depende kung RFO, OGC, o pre-selling ang mapipili ng buyer."},
+{q:"Bakit mas mataas ang monthly equity ng RFO kaysa NRFO?",o:["Mas mataas ang interest ng RFO","Mas maikli ang panahon bago ang turnover","May dagdag na processing fee ang RFO unit","Mas malaki ang lote ng RFO"],a:1,e:"Kapag malapit na ang turnover, mas maikli ang panahon para tapusin ang equity, kaya mas mataas ang monthly."},
+{q:"Gusto ng buyer ng pinakamagaang monthly equity. Ano ang iaalok mo?",o:["RFO unit","Corner unit na may extra lot","Pre-selling (NRFO)","5-year loan term"],a:2,e:"Pre-selling (NRFO): 10 months, ₱9,940/buwan sa sample."},
+{q:"Balance on DP ay ₱90,000 at OGC ang unit. Magkano ang monthly equity?",o:["₱15,000","₱9,000","₱11,250","₱10,000"],a:3,e:"OGC = 9 months. ₱90,000 ÷ 9 = ₱10,000."}]},
+
+{name:"Ep 5 · Loanable Amount",vid:"videos/Ep5_Loanable_Amount.mp4",qs:[
+{q:"Paano kinukuwenta ang loanable amount?",o:["TCP + downpayment","TCP − downpayment","Downpayment − reservation","TCP ÷ 0.35"],a:1,e:"Loanable amount = TCP − Downpayment."},
+{q:"Magkano ang loanable amount sa sample?",o:["₱2,462,400","₱2,239,600","₱2,351,000","₱2,450,400"],a:2,e:"₱2,462,400 − ₱111,400 = ₱2,351,000."},
+{q:"Sino ang magfa-finance ng loanable amount sa sample?",o:["Pag-IBIG","Ang developer","Ang agent","Ang bangko ng agent"],a:0,e:"Ang loanable amount ay ipa-finance sa Pag-IBIG."},
+{q:"TCP ay ₱3,000,000 at ₱150,000 ang downpayment. Magkano ang loanable amount?",o:["₱3,150,000","₱2,850,000","₱2,700,000","₱2,800,000"],a:1,e:"₱3,000,000 − ₱150,000 = ₱2,850,000."},
+{q:"Ang loanable amount sa sheet ay siguradong approved na.",o:TF,a:1,tf:1,e:"Mali. Intended loan amount pa lang ito. Depende pa sa evaluation ng Pag-IBIG, income ng buyer, at appraisal ng property."},
+{q:"Alin ang batayan ng final na loan amount?",o:["Promo, lokasyon, at edad ng agent","Kulay, model, at floor area","Evaluation, income, at appraisal","Reservation, titulo, at amenities"],a:2,e:"Evaluation ng Pag-IBIG, income ng buyer, at appraisal ng property."},
+{q:"Intended loan ay ₱2,351,000 pero ₱2,200,000 lang ang na-approve. Magkano ang kulang?",o:["₱111,400","₱151,000","₱2,200,000","₱262,400"],a:1,e:"₱2,351,000 − ₱2,200,000 = ₱151,000."},
+{q:"Kung mas mababa ang na-approve na loan, sino ang magbabayad ng kulang?",o:["Ang developer, bilang discount","Ang agent, mula sa commission","Ang buyer, bilang additional equity","Idadagdag ito sa Pag-IBIG loan ng buyer"],a:2,e:"Babayaran ng buyer ang kulang bilang additional equity."},
+{q:"Kailan dapat i-explain sa buyer na puwedeng magbago ang loan amount?",o:["Kapag na-approve na ang loan","Nang maaga, bago pa ang approval","Kapag nagreklamo na ang buyer sa developer","Hindi na kailangang i-explain"],a:1,e:"I-explain nang maaga para walang sorpresa."},
+{q:"Ano ang ibig sabihin ng \"appraisal\" sa loan?",o:["Pagsusuri sa income ng buyer","Pag-check sa edad ng buyer","Pagtataya sa halaga ng property","Pagbilang ng commission ng agent"],a:2,e:"Ang appraisal ay pagtataya sa halaga ng property."}]},
+
+{name:"Ep 6 · Amortization at Loan Term",vid:"videos/Ep6_Amortization_at_Loan_Term.mp4",qs:[
+{q:"Ano ang amortization?",o:["Monthly na bayad sa equity","Monthly na bayad sa housing loan","Isang beses na bayad para sa reservation","Bayad sa titulo at taxes"],a:1,e:"Amortization = monthly na bayad ng buyer para sa housing loan niya sa Pag-IBIG."},
+{q:"Kanino binabayaran ang monthly amortization?",o:["Sa developer","Sa agent","Sa Pag-IBIG","Sa broker"],a:2,e:"Ang amortization ay binabayaran sa Pag-IBIG."},
+{q:"Magkano ang monthly amortization sa 30 years sa sample?",o:["₱17,184","₱14,476","₱16,567","₱26,397"],a:1,e:"₱14,476 sa 30 years. Ang ₱16,567 ay monthly equity ng RFO."},
+{q:"Magkano ang monthly amortization sa 10 years sa sample?",o:["₱26,397","₱19,400","₱45,725","₱17,184"],a:0,e:"₱26,397 sa 10 years."},
+{q:"Kapag mas mahaba ang loan term, ano ang nangyayari sa monthly?",o:["Mas tumataas","Mas bumababa","Walang pagbabago","Nadodoble"],a:1,e:"Mas mahaba ang term, mas mababa ang monthly. Mas maikli, mas mataas."},
+{q:"Ano ang trade-off ng mas mahabang loan term?",o:["Mas mataas ang monthly","Mas mahal ang reservation","Mas malaki ang kabuuang interest","Mas mabilis matapos ang buong loan"],a:2,e:"Mas malaki ang kabuuang interest na babayaran. Kaya i-match sa budget ng buyer."},
+{q:"Sa sheet, anong range ng loan term ang makikita?",o:["1 hanggang 10 years","5 hanggang 30 years","10 hanggang 40 years","6 hanggang 10 months"],a:1,e:"5, 10, 16, 20, 25, at 30 years."},
+{q:"Kailan at kanino binabayaran ang equity?",o:["Sa Pag-IBIG, pagkatapos ng takeout","Sa developer, habang hinihintay ang loan","Sa agent, bago pa mag-reserve ng unit","Sa bangko, kasabay ng monthly amortization niya"],a:1,e:"Equity = sa developer, ngayon, habang hinihintay ang loan."},
+{q:"Kailan nagsisimula ang monthly amortization?",o:["Pagka-reserve ng unit","Habang nagbabayad ng equity","Pagkatapos ng loan takeout","Bago pumirma ang buyer"],a:2,e:"Ang amortization ay binabayaran sa Pag-IBIG pagkatapos ng loan takeout."},
+{q:"₱15,000 ang monthly amortization sa 10 years. Magkano ang kabuuang bayad?",o:["₱150,000","₱1,500,000","₱180,000","₱1,800,000"],a:3,e:"10 years = 120 buwan. ₱15,000 × 120 = ₱1,800,000."}]},
+
+{name:"Ep 7 · Paano I-qualify ang Buyer",vid:"videos/Ep7_Paano_I-qualify_ang_Buyer.mp4",qs:[
+{q:"Para sa local buyer, paano kinukuwenta ang maximum loan term?",o:["65 − edad","60 − edad","70 − edad","30 − edad"],a:2,e:"Local: dapat bayad na ang loan pagdating ng 70. Kaya 70 − edad."},
+{q:"Para sa OFW buyer, paano kinukuwenta ang maximum loan term?",o:["70 − edad","65 − edad","60 − edad","75 − edad"],a:1,e:"OFW: dapat bayad na pagdating ng 65. Kaya 65 − edad."},
+{q:"Ano ang pinakamahabang loan term, local man o OFW?",o:["25 years","35 years","30 years","40 years"],a:2,e:"Hanggang 30 years lang sa parehong kaso."},
+{q:"Local buyer, 40 years old. Ano ang maximum loan term?",o:["25 years","35 years","20 years","30 years"],a:3,e:"70 − 40 = 30 years. Pasok sa 30-year na maximum."},
+{q:"OFW buyer, 50 years old. Ano ang maximum loan term?",o:["20 years","15 years","25 years","10 years"],a:1,e:"65 − 50 = 15 years."},
+{q:"Hanggang ilang porsyento ng gross monthly income ang puwedeng mapunta sa amortization?",o:["25%","45%","50%","35%"],a:3,e:"Hindi dapat lumampas sa 35% ng gross monthly income."},
+{q:"Paano kinukuwenta ang required income?",o:["Amortization × 0.35","Amortization ÷ 0.35","TCP ÷ 0.35","Amortization + 35%"],a:1,e:"Required income = Amortization ÷ 0.35."},
+{q:"₱17,500 ang monthly amortization. Magkano ang required gross income?",o:["₱6,125","₱23,625","₱50,000","₱35,000"],a:2,e:"₱17,500 ÷ 0.35 = ₱50,000."},
+{q:"OFW, 45 years old, ₱45,000 ang income. Max 20 years, kailangan ng ₱49,097. Qualified ba?",o:["Oo, sobra pa ang income","Hindi, kulang ang income","Oo, kung 30 years ang term","Hindi, dahil sa edad lang"],a:1,e:"Kulang. ₱45,000 ang kita pero ₱49,097 ang kailangan sa 20 years."},
+{q:"Kulang ang income ng buyer. Alin ang puwedeng solusyon?",o:["Lakihan ang reservation fee","Lakihan ang downpayment sa sheet","Co-borrower o mas murang unit","Gawing 35 years ang term para gumaan"],a:2,e:"Puwedeng magdagdag ng co-borrower, gaya ng asawa, o maghanap ng mas murang unit."}]},
+
+{name:"Ep 8 · Pagsasama-sama",vid:"videos/Ep8_Pagsasama-sama_Buyer_Script.mp4",qs:[
+{q:"Ano ang Step 1 kapag ine-explain ang computation sheet sa buyer?",o:["Ang qualifying question","Ang presyo o TCP","Ang loan at amortization","Ang equity term"],a:1,e:"Step 1: ang presyo. \"Ang TCP po ng Amora Inner ay ₱2,462,400.\""},
+{q:"Alin ang tamang pagkakasunod-sunod ng buyer script?",o:["Loan, presyo, equity, term, tanong","Presyo, equity, term, loan, tanong","Tanong, loan, term, equity, presyo","Equity, presyo, loan, tanong, term"],a:1,e:"Presyo → Equity → Equity term → Loan → Qualifying question."},
+{q:"Ano ang qualifying question sa Step 5?",o:["Gusto po ba ninyo ng corner unit?","Edad at combined monthly income","Kailan po kayo lilipat?","Magkano po ang ipon ninyo ngayon?"],a:1,e:"\"Ilang taon na po kayo, at magkano po ang combined monthly income ninyo?\""},
+{q:"Sinabi ng agent: \"₱9,000 lang monthly!\" Bakit ito mistake?",o:["Amortization iyon, hindi equity","Reservation fee iyon","Equity iyon, hindi amortization","Interest lang iyon"],a:2,e:"Equity iyon, hindi amortization. Laging i-clarify."},
+{q:"Sinabi ng agent na puwedeng mamili ang buyer ng 6, 9, o 10 months. Ano ang tama?",o:["Laging 10 months para sa lahat","Agent ang magdedesisyon","Depende sa status ng unit na pipiliin","Buyer ang pipili, kahit anong status ng unit"],a:2,e:"Unit status ang nagdedesisyon, depende kung RFO, OGC, o pre-selling ang mapipili ng buyer."},
+{q:"Ano ang dapat sabihin tungkol sa loan approval?",o:["Approved na agad ang buong loan","Subject pa ito sa Pag-IBIG approval","Ang agent ang mag-aapprove","Hindi na kailangang mag-apply sa Pag-IBIG"],a:1,e:"Laging sabihin na subject ito sa Pag-IBIG approval."},
+{q:"Nagtanong ang buyer: \"Magkano po ang monthly?\" Ano ang unang gagawin mo?",o:["Sabihin agad ang pinakamababang monthly","I-clarify kung equity o amortization","Sabihin ang TCP","Ipasa sa team leader"],a:1,e:"Laging i-clarify: equity ba, o amortization?"},
+{q:"Sa Step 3, magkano ang monthly equity kung pre-selling (10 months) sa sample?",o:["₱16,567","₱11,044","₱14,476","₱9,940"],a:3,e:"₱9,940 kada buwan sa 10 months."},
+{q:"Sa Step 4, magkano ang monthly amortization sa 30 years?",o:["₱14,476","₱16,567","₱41,359","₱17,184"],a:0,e:"₱14,476. Ang ₱41,359 ay ang required income."},
+{q:"Sa Step 2, sabihin sa buyer na kasama na ang reservation fee sa downpayment.",o:TF,a:0,tf:1,e:"Tama. \"Kasama na ang ₱12,000 na reservation, kaya ₱99,400 na lang ang babayaran.\""}]}
+];
+/* ===== Empress Academy engine v3: modules with video + random quiz, library after certificate ===== */
+const KEY="etg-progress",KEY3="etg-v3";
+const tagLv=(l,lv)=>l.qs.map((q,k)=>({...q,lv,code:l.name[0]+(k+1)}));
+// Module 1 pool: 20 video questions + the old Basic / Intermediate / Advanced questions
+const M1={id:"m1",name:"Module 1",title:L[0].title,yt:L[0].video,
+  core:L[0].qs.map((q,k)=>({...q,code:"M1-"+(k+1)})),
+  lv:{Basic:tagLv(L[1],"Basic"),Intermediate:tagLv(L[2],"Intermediate"),Advanced:tagLv(L[3],"Advanced")}};
+const M1N=20,M2N=5;
+function drawM1(){const pick=(a,n)=>sh(a).slice(0,n);
+  const lv=[...pick(M1.lv.Basic,3),...pick(M1.lv.Intermediate,3),...pick(M1.lv.Advanced,3)];
+  const usedLv=new Set(lv.map(q=>q.code));
+  const restLv=[...M1.lv.Basic,...M1.lv.Intermediate,...M1.lv.Advanced].filter(q=>!usedLv.has(q.code));
+  return sh([...pick(M1.core,10),...lv,...pick(restLv,1)])}
+// Course order: Module 1, then Module 2 episodes
+const UNITS=[{id:"m1",mod:"Module 1",name:M1.title,kind:"yt",src:M1.yt,draw:drawM1,n:M1N}]
+  .concat(M2.map((e,i)=>({id:"m2e"+(i+1),mod:"Module 2 · Computation Sheet",name:e.name,kind:"mp4",src:e.vid,
+    draw:()=>sh(M2[i].qs.map((q,k)=>({...q,code:"E"+(i+1)+"-"+(k+1)}))).slice(0,M2N),n:M2N})));
+let done=[];
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY3)||"null");
+  if(d){agent=d.agent||"";done=d.done||[];return}
+  const o=JSON.parse(localStorage.getItem(KEY)||"{}");agent=o.agent||"";
+  if(o.v===2&&(o.passed||[]).includes(0))done.push("m1");
+  const m=JSON.parse(localStorage.getItem("etg-m2")||"{}");(m.p||[]).forEach(i=>done.push("m2e"+(i+1)));save()}catch(e){}}
+function save(){try{localStorage.setItem(KEY3,JSON.stringify({agent,done}))}catch(e){}}
+const isDone=i=>done.includes(UNITS[i].id),isOpen=i=>i===0||isDone(i-1)||isDone(i),allDone=()=>UNITS.every(u=>done.includes(u.id));
+function nameScreen(){app.innerHTML=`<p class="tag">TEAM EMPRESS</p><h1>Empress Academy</h1><p class="sub">Ilagay ang pangalan mo para masimulan ang training.</p><input id="nm" placeholder="Buong pangalan" style="width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:12px"><button class="btn" id="go">Simulan</button>`;
+const nm=document.getElementById("nm");nm.focus();const go=()=>{const v=nm.value.trim();if(!v){nm.focus();return}agent=v;save();home()};document.getElementById("go").onclick=go;nm.onkeydown=e=>{if(e.key==="Enter")go()}}
+function home(){cur=null;const fin=allDone();
+let h=`<p class="tag">TEAM EMPRESS</p><h1>Empress Academy</h1><p class="sub">Agent: <b>${esc(agent)}</b> · <a href="#" id="chg" style="color:var(--pri)">palitan</a></p>`;
+if(fin){h+=`<div class="exp"><b>Congratulations!</b> Tapos mo na ang buong Empress Academy.<br><button class="btn" id="cv" style="margin-top:10px">Tingnan ang certificate</button> <button class="btn alt" id="lib" style="margin-top:10px">Video Library</button></div>`}
+else h+=`<p class="sub">Panoorin ang video ng bawat lesson, tapos sagutin ang quiz. Kailangan ng perfect score para ma-unlock ang susunod. Tapusin lahat para makuha ang Certificate of Completion at ang Video Library.</p>`;
+let lastMod="";h+=`<div class="levels">`;
+UNITS.forEach((u,i)=>{if(u.mod!==lastMod){if(lastMod)h+=`</div><div class="levels">`;h+=`<p class="tag" style="margin:6px 0 0">${u.mod}</p>`;lastMod=u.mod}
+const lock=!isOpen(i),d=isDone(i);
+h+=`<button class="lv ${d?"done":""}" ${lock?"disabled":""} data-i="${i}"><span><b>${u.name}</b><small>Video + ${u.n} tanong</small></span><span class="st">${d?"Perfect ✓":lock?"Naka-lock":"Simulan"}</span></button>`});
+h+=`</div>`;app.innerHTML=h;
+const cv=document.getElementById("cv");if(cv)cv.onclick=cert;const lb=document.getElementById("lib");if(lb)lb.onclick=()=>library(0);
+document.getElementById("chg").onclick=e=>{e.preventDefault();agent="";done=[];save();nameScreen()};
+app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>lesson(+b.dataset.i))}
+function player(u,id){return u.kind==="yt"
+?`<div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:8px 0 12px"><iframe src="https://www.youtube-nocookie.com/embed/${u.src}?rel=0&playsinline=1" title="${esc(u.name)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="note" style="margin-top:0">Hindi nagpe-play? <a href="https://youtu.be/${u.src}" target="_blank" rel="noopener" style="color:var(--pri)">Panoorin sa YouTube ↗</a></p>`
+:`<video id="${id}" src="${u.src}" controls playsinline preload="metadata" style="width:100%;border-radius:10px;background:#000;margin:8px 0 12px"></video>`}
+function lesson(i){cur=i;const u=UNITS[i];
+app.innerHTML=`<div class="meta"><span>${u.mod}</span><span>Lesson ${i+1} ng ${UNITS.length}</span></div><h1 style="font-size:1.35rem">${u.name}</h1>${player(u,"v")}<p class="sub" id="vh">Panoorin muna ang buong video bago sagutin ang ${u.n}-question quiz.</p><button class="btn" id="qz" ${u.kind==="mp4"&&!isDone(i)?"disabled":""}>Simulan ang quiz</button> <button class="btn alt" id="b">Menu</button>`;
+const v=document.getElementById("v"),qz=document.getElementById("qz");
+if(v){const ok=()=>{qz.disabled=false;document.getElementById("vh").textContent="Handa ka na sa quiz."};
+v.addEventListener("timeupdate",()=>{if(v.duration&&v.currentTime>=v.duration*0.9)ok()});v.addEventListener("ended",ok);v.addEventListener("error",ok)}
+qz.onclick=()=>start(i);document.getElementById("b").onclick=home}
+function start(i){cur=i;idx=0;score=0;miss=[];items=UNITS[i].draw().map(prep);const u=UNITS[i];
+app.innerHTML=`<p class="tag">${u.mod}</p><h1 style="font-size:1.35rem">${u.name}</h1>${player(u,"qv")}<p class="note" style="margin:0 0 14px">Puwede mong balikan ang video habang sumasagot.</p><div id="quiz"></div>`;show()}
+function show(){answered=false;const q=items[idx],N=items.length,u=UNITS[cur];
+document.getElementById("quiz").innerHTML=`<div class="meta"><span>${u.name}</span><span>Tanong ${idx+1} ng ${N} · Score: ${score}</span></div><div class="bar"><i style="width:${idx/N*100}%"></i></div>
+<span class="tag">${q.lv?q.lv+" · ":""}${q.tf?"True / False":"Multiple Choice"}</span><p class="q">${q.q}</p><div id="opts">${q.opts.map((o,k)=>`<button class="opt" data-i="${k}">${o.t}</button>`).join("")}</div><div id="fb"></div>`;
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));if(idx>0)document.getElementById("quiz").scrollIntoView({block:"start",behavior:"smooth"})}
+function pick(i){if(answered)return;answered=true;const q=items[idx],ok=q.opts[i].c,N=items.length;
+if(ok)score++;else miss.push(q);
+app.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(q.opts[k].c)b.classList.add("ok");else if(k===i)b.classList.add("no")});
+document.getElementById("fb").innerHTML=`<div class="exp"><b>${ok?"Tama!":"Mali."}</b>${ok?"":` <span style="color:var(--ok)">Tamang sagot: ${q.opts.find(o=>o.c).t}.</span>`} ${q.e||""}</div><button class="btn" id="nx">${idx<N-1?"Susunod":"Tingnan ang resulta"}</button>`;
+document.getElementById("nx").onclick=()=>{idx++;idx<N?show():finish()};document.getElementById("nx").focus()}
+function finish(){const N=items.length,perfect=score===N,u=UNITS[cur],last=cur===UNITS.length-1;
+if(perfect&&!done.includes(u.id)){done.push(u.id);save()}
+const fin=allDone();
+let h=`<div class="res"><div class="n">${score}/${N}</div><p><b>${perfect?(fin?"Perfect! Tapos mo na ang buong Empress Academy.":"Perfect! Na-unlock mo na ang susunod na lesson."):`Hindi pa perfect. Kailangan ng ${N}/${N} para makausad. Iba-iba ang lalabas na tanong sa susunod na attempt.`}</b></p></div>`;
+if(!perfect)h+=`<p>Mga tanong na kailangan mong balikan:</p><ul class="rev">${miss.map(q=>`<li><b>${q.q}</b><br><span style="color:var(--ok)">✓ Tamang sagot: ${q.opts.find(o=>o.c).t}</span><br>${q.e||""}</li>`).join("")}</ul>`;
+h+=perfect?(fin?`<button class="btn" id="a">Tingnan ang certificate</button> <button class="btn alt" id="b">Menu</button>`
+:`<button class="btn" id="a">${last?"Bumalik sa menu":"Susunod na lesson"}</button> <button class="btn alt" id="b">Menu</button>`)
+:`<button class="btn" id="a">Ulitin ang quiz</button> <button class="btn alt" id="w">Panoorin ulit</button> <button class="btn alt" id="b">Menu</button>`;
+app.innerHTML=h;
+document.getElementById("a").onclick=()=>perfect?(fin?cert():(last?home():lesson(cur+1))):start(cur);
+const w=document.getElementById("w");if(w)w.onclick=()=>lesson(cur);document.getElementById("b").onclick=home}
+function library(i){if(!allDone())return home();const u=UNITS[i];
+let h=`<p class="tag">VIDEO LIBRARY</p><h1 style="font-size:1.35rem">${u.name}</h1><p class="sub">${u.mod} · Reference lang, walang quiz.</p>${player(u,"lv")}
+<button class="btn alt" id="pv" ${i===0?"disabled":""}>‹ Nakaraan</button> <button class="btn" id="nx" ${i===UNITS.length-1?"disabled":""}>Susunod ›</button> <button class="btn alt" id="b">Menu</button><div class="levels" style="margin-top:18px">`;
+UNITS.forEach((x,k)=>h+=`<button class="lv ${k===i?"done":""}" data-k="${k}"><span><b>${x.name}</b><small>${x.mod}</small></span><span class="st">${k===i?"Pinapanood":"Panoorin"}</span></button>`);
+app.innerHTML=h+`</div>`;
+document.getElementById("pv").onclick=()=>library(i-1);document.getElementById("nx").onclick=()=>library(i+1);document.getElementById("b").onclick=home;
+app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>library(+b.dataset.k))}
 function cert(){let d=localStorage&&0;let dt;try{dt=localStorage.getItem("etg-date")}catch(e){}if(!dt){dt=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});try{localStorage.setItem("etg-date",dt)}catch(e){}}
 let no;try{no=localStorage.getItem("etg-no")}catch(e){}if(!no){no="EA-"+new Date().getFullYear()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();try{localStorage.setItem("etg-no",no)}catch(e){}}
 app.innerHTML=`<div class="cert"><img class="wm" src="${EMP}" alt=""><div class="logos"><img class="z" src="${ZON}" alt="Zonal Realty"></div><div class="k">TEAM EMPRESS</div><h2>Certificate of Completion</h2><div class="rule"></div><p style="margin:10px 0 0">This certificate is proudly presented to</p><div class="nm">${esc(agent)}</div><p style="margin:8px 0;white-space:nowrap;font-size:clamp(.62rem,3.3vw,1rem)">for successfully completing, with perfect scores, the</p><b style="font:700 1rem Georgia,serif">Empress Academy</b><div class="rule"></div><p style="font-size:.88rem;margin:4px 0 0">Ready for supervised selling and buyer conversations.</p><div class="foot"><div class="sg"><img src="${SIG}" alt="Signature"><div><b>Florence Christine Alvarez</b><br>Team Empress</div></div><div class="dt"><span>Date Completed</span><b>${dt}</b></div></div><div class="no">Certificate No. ${no}</div></div>
 <p class="sub" style="text-align:center">I-screenshot ang certificate at ipadala sa team leader mo.</p><button class="btn alt" id="bk">Bumalik sa menu</button>`;document.getElementById("bk").onclick=home}
-function start(i,skip){if(L[i].video&&!skip){cur=i;app.innerHTML=`<p class="tag">${L[i].name}</p><h1>${L[i].title}</h1><p class="sub">Panoorin muna ang buong video, tapos sagutan ang ${L[i].qs.length}-question quiz. Kailangan ng ${L[i].qs.length}/${L[i].qs.length} para ma-unlock ang susunod.</p><div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin-bottom:16px"><iframe src="https://www.youtube-nocookie.com/embed/${L[i].video}?rel=0&playsinline=1" title="${L[i].title}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="note" style="margin-top:0">Hindi nagpe-play? <a href="https://youtu.be/${L[i].video}" target="_blank" rel="noopener" style="color:var(--pri)">Panoorin sa YouTube ↗</a></p><button class="btn" id="sq">Simulan ang quiz</button> <button class="btn alt" id="bk">Menu</button>`;document.getElementById("sq").onclick=()=>start(i,1);document.getElementById("bk").onclick=home;return}cur=i;idx=0;score=0;miss=[];items=sh(L[i].qs.map((q,k)=>({...q,code:L[i].name[0]+(k+1)}))).map(prep);show()}
-function show(){answered=false;const q=items[idx];
-app.innerHTML=`<div class="meta"><span>${L[cur].name}</span><span>Tanong ${idx+1} ng ${items.length} · Score: ${score}</span></div><div class="bar"><i style="width:${idx/items.length*100}%"></i></div>
-<span class="tag">${q.code} · ${q.tf?"True / False":"Multiple Choice"}</span><p class="q">${q.q}</p><div id="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join("")}</div><div id="fb"></div>`;
-app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
-function pick(i){if(answered)return;answered=true;const q=items[idx],ok=q.opts[i].c;
-if(ok)score++;else miss.push(q);
-app.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(q.opts[k].c)b.classList.add("ok");else if(k===i)b.classList.add("no")});
-document.getElementById("fb").innerHTML=`<div class="exp"><b>${ok?"Tama!":"Mali."}</b>${ok?"":` <span style="color:var(--ok)">Tamang sagot: ${q.opts.find(o=>o.c).t}.</span>`} ${q.e}</div><button class="btn" id="nx">${idx<9?"Susunod":"Tingnan ang resulta"}</button>`;
-document.getElementById("nx").onclick=()=>{idx++;idx<items.length?show():finish()};document.getElementById("nx").focus()}
-function finish(){const N=items.length,perfect=score===N,last=cur===L.length-1;
-if(perfect&&!passed.includes(cur)){passed.push(cur);{let u=0;while(passed.includes(u)&&u<L.length-1)u++;unlocked=Math.max(unlocked,cur<L.length-1?cur+1:cur,u)}save()}
-let h=`<div class="res"><div class="n">${score}/${N}</div><p><b>${perfect?(last?"Perfect! Tapos mo na ang buong training.":"Perfect! Na-unlock mo na ang susunod na level."):"Hindi pa perfect. Kailangan ng perfect score para makausad."}</b></p></div>`;
-if(!perfect){h+=`<p>Mga tanong na kailangan mong balikan:</p><ul class="rev">${miss.map(q=>`<li><b>${q.q}</b><br><span style="color:var(--ok)">✓ Tamang sagot: ${q.opts.find(o=>o.c).t}</span><br>${q.e}</li>`).join("")}</ul>`}
-h+=`<button class="btn" id="a">${perfect&&!last?"Susunod na level":perfect?(passed.length===L.length?"Tingnan ang certificate":"Bumalik sa menu"):"Ulitin ang level"}</button> <button class="btn alt" id="b">Menu</button>`;
-app.innerHTML=h;
-document.getElementById("a").onclick=()=>perfect?(last?(passed.length===L.length?cert():home()):start(cur+1)):start(cur,1);
-document.getElementById("b").onclick=home}
-const REV=false;
-function revStart(i){cur=i;idx=0;items=L[i].qs.map(q=>({...q,opts:q.o.map((t,k)=>({t,c:k===q.a}))}));revShow()}
-function revShow(){const q=items[idx],code=L[cur].name[0]+(idx+1),n=items.length;
-app.innerHTML=`<div class="meta"><span><b>REVIEW MODE</b> · ${L[cur].name}</span><span>${code} · ${idx+1} ng ${n}</span></div><div class="bar"><i style="width:${(idx+1)/n*100}%"></i></div>
-<span class="tag">${code} · ${q.tf?"True / False":"Multiple Choice"}</span><p class="q">${q.q}</p>${q.opts.map(o=>`<div class="opt ${o.c?"ok":""}">${o.c?"✅ ":""}${o.t}</div>`).join("")}<div class="exp"><b>Paliwanag:</b> ${q.e}</div>
-<button class="btn alt" id="pv" ${idx===0?"disabled":""}>‹ Bumalik</button> <button class="btn" id="nx">${idx<n-1?"Susunod ›":(cur<L.length-1?"Next level ›":"Tapos")}</button> <button class="btn alt" id="mn">Menu</button>`;
-document.getElementById("pv").onclick=()=>{idx--;revShow()};
-document.getElementById("nx").onclick=()=>{if(idx<n-1){idx++;revShow()}else if(cur<L.length-1)revStart(cur+1);else revHome()};
-document.getElementById("mn").onclick=revHome}
-function revHome(){let h=`<p class="tag">TEAM EMPRESS · REVIEW MODE</p><h1>Empress Academy</h1><p class="sub">Para sa pag-review at pag-edit. Bukas lahat ng level, may tamang sagot at paliwanag na agad, at puwedeng mag-next o bumalik nang hindi sumasagot.</p><div class="levels">`;
-L.forEach((l,i)=>h+=`<button class="lv" data-i="${i}"><span><b>${l.name}</b><small>${l.desc} · ${l.qs.length} questions</small></span><span class="st">Review</span></button>`);
-app.innerHTML=h+"</div>";app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>revStart(+b.dataset.i))}
 
-if(REV)revHome();else{load();agent?home():nameScreen();}
+load();agent?home():nameScreen();
 </script></body></html>
