@@ -62,7 +62,7 @@ const L=[
 {"q": "Sa Step 2 (Reservation), alin ang dapat i-explain sa client BAGO siya magbayad?", "o": ["Reservation fee, equity payment, monthly equity schedule, at estimated loan amortization", "Reservation fee lang", "Loan take-out schedule", "Move-in date"], "a": 0, "e": "I-explain ang <b>reservation fee, equity, monthly equity schedule, at estimated amortization</b> bago magbayad."},
 {"q": "Bakit dapat i-explain ang payment terms bago magbayad ang client?", "o": ["Para siguradong naiintindihan niya ang babayaran niya", "Para mabilis matapos", "Requirement lang ng Pag-IBIG", "Para makuha agad ang commission"], "a": 0, "e": "Dapat <b>naiintindihan ng client ang payment terms</b> bago siya magbayad."},
 {"q": "Sa reservation form, alin ang dapat i-double check?", "o": ["Buong pangalan, contact details, marital status, at napiling unit", "Social media account ng client", "Pangalan ng employer lang", "Bank account number"], "a": 0, "e": "I-check ang <b>complete name, contact details, marital status, at chosen unit</b>."},
-{"q": "Sa Step 3, saan ipapasa ang transmittal form?", "o": ["Sa Infoteks ng Zonal", "Sa Pag-IBIG office", "Sa developer", "Sa client"], "a": 0, "e": "Ipasa ang <b>transmittal form sa Infoteks ng Zonal</b>."},
+{"q": "Sa Step 3, saan ipapasa ang transmittal form?", "o": ["Sa INFOTXT ng Zonal", "Sa Pag-IBIG office", "Sa developer", "Sa client"], "a": 0, "e": "Ipasa ang <b>transmittal form sa INFOTXT ng Zonal</b>."},
 {"q": "Para saan ang transmittal form?", "o": ["Para malaman kung anong documents na ang naipasa at kung ano pa ang pending", "Para sa commission ng agent", "Para sa house inspection", "Para sa loan take-out"], "a": 0, "e": "Dito makikita kung <b>anong documents ang naipasa</b> at kung <b>ano pa ang pending</b>."},
 {"q": "Sa Step 4, saan ibinabase ang monthly down payment o equity ng client?", "o": ["Sa developer schedule", "Sa gusto ng client", "Sa Pag-IBIG", "Sa agent"], "a": 0, "e": "Ang monthly down payment ay base sa <b>developer schedule</b>."},
 {"q": "Sa Step 5, paano dapat i-check ang Pag-IBIG requirements ng client?", "o": ["Kumpleto, readable, updated, at consistent ang personal information", "Basta kumpleto lang ang bilang ng papeles", "Pirma lang ang titingnan", "Hindi na kailangang i-check, ang developer na ang bahala"], "a": 0, "e": "Siguraduhing <b>complete, readable, updated, at consistent</b> ang personal information."},
@@ -162,6 +162,44 @@ A8:"<b>MAGING HONEST.</b> Halos <b>WALA nang HOUSE AND LOT sa Metro Manila</b> n
 A9:"<b>MALI.</b> Ang reservation ay <b>SIMULA PA LANG</b>. Kasama pa rin ang agent sa:<br>1) <b>Pagkumpleto ng DOCUMENTS</b><br>2) <b>LOAN APPLICATION at APPROVAL</b><br>3) <b>TURNOVER</b> ng unit<br><br>💡 Dito nanggagaling ang <b>REFERRALS</b>. Ang buyer na maayos ang karanasan ay magre-recommend sa'yo.",
 A10:"<b>TAMA.</b> Ibayad lang ang reservation fee sa <b>OFFICIAL ACCOUNT o PAYMENT CHANNEL ng DEVELOPER</b>, at laging humingi ng <b>OFFICIAL RECEIPT</b>.<br><br>💡 Pinoprotektahan nito ang <b>buyer laban sa SCAM</b>, at ang <b>agent laban sa problema sa RECORDS</b>. <b>Huwag tumanggap ng bayad sa personal account.</b>"};
 L.forEach(l=>l.qs.forEach((q,k)=>{const e=EXP[l.name[0]+(k+1)];if(e)q.e=e}));
+/* ===== Module 1 question revisions: balanced, plausible choices ===== */
+L[0].qs=[
+{q:"Ano ang responsibility natin bilang agent sa isang Pag-IBIG housing loan client?",o:["Gabayan ang client sa proseso at mag-follow up hanggang matapos","Gabayan ang client hanggang makapag-reserve, tapos developer na","I-follow up ang client hanggang ma-approve ang loan, tapos tapos na","Ibigay ang computation at requirements, tapos client na ang bahala"],a:0,e:"Ang trabaho natin ay <b>gabayan ang client sa tamang proseso</b> at <b>mag-follow up hanggang makumpleto</b> ang buong transaction, hindi lang hanggang reservation o approval."},
+{q:"Ilang steps ang dinaanan sa Pag-IBIG housing loan process sa video?",o:["7","8","9","10"],a:2,e:"<b>9 steps</b>: Inquiry, Reservation, Profiling, Down Payment, Pag-IBIG Requirements, Loan Process, Loan Take-out, Inspection, Move-in."},
+{q:"Kapag may nag-inquire, ano ang HINDI dapat ibigay agad?",o:["Ang tanong tungkol sa budget","Ang computation ng unit","Ang tanong tungkol sa location","Ang tanong tungkol sa trabaho"],a:1,e:"<b>Huwag computation agad.</b> Alamin muna ang needs ng client: budget, location, at trabaho."},
+{q:"Ano ang unang responsibility mo kapag may nag-inquire?",o:["Ipadala agad ang pricelist at computation","Itanong agad kung kailan siya magre-reserve","Alamin ang needs at budget ng client","Hingin agad ang listahan ng requirements"],a:2,e:"Ang una mong gawin ay <b>alamin ang needs</b> ng client: property type, location, budget, monthly capacity, at employment."},
+{q:"Alin ang HINDI kasama sa mga dapat itanong sa client sa Step 1?",o:["Kung may Pag-IBIG membership na siya","Kung magkano ang kaya niyang monthly","Kung employed o self-employed siya","Kung saan siya nag-aral ng college"],a:3,e:"Itanong ang <b>property type, location, budget, monthly capacity, employment status</b>, at kung may <b>Pag-IBIG membership</b>. Hindi kailangan ang pinag-aralan niya."},
+{q:"Ano ang dapat itanong tungkol sa trabaho ng client?",o:["Kung ilang taon na siya sa kasalukuyang trabaho","Kung employed, self-employed, o working abroad","Kung magkano ang take-home pay niya kada kinsenas","Kung regular o probationary ang status niya"],a:1,e:"Itanong kung <b>employed, self-employed, o working abroad</b> ang client. Dito nakasalalay kung anong requirements ang kailangan niya."},
+{q:"Pagkatapos alamin ang needs ng client, ano ang susunod na gagawin?",o:["Ipakita ang projects, tapos ipa-reserve agad ang napili","Ipakita ang projects at terms, tapos mag-site viewing","Ipakita ang payment terms, tapos hingin ang requirements","Mag-site viewing muna bago ipakita ang kahit anong project"],a:1,e:"Ipakita ang <b>projects, house model, specs, at payment terms</b>, tapos <b>mag-schedule ng site viewing</b>."},
+{q:"Ano ang goal natin sa Step 1?",o:["Maipakita ang lahat ng available na project","Makakuha ng reservation sa unang usapan","Makahanap ng property na tugma sa needs niya","Mahanap ang pinakamurang unit sa lahat ng project"],a:2,e:"Ang goal ay makahanap ng property na <b>tugma sa needs at financial capacity</b> ng client."},
+{q:"Sa Step 2 (Reservation), alin ang dapat i-explain sa client BAGO siya magbayad?",o:["Reservation fee, equity, at ang eksaktong petsa ng move-in","Reservation fee at ang petsa ng loan take-out","Reservation, equity, monthly equity, at amortization","Equity schedule at ang listahan ng requirements"],a:2,e:"I-explain ang <b>reservation fee, equity, monthly equity schedule, at estimated amortization</b> bago magbayad."},
+{q:"Bakit dapat i-explain ang payment terms bago magbayad ang client?",o:["Para mabilis maaprubahan ang loan niya","Para naiintindihan niya ang babayaran niya","Dahil requirement ito bago tumanggap ang developer","Para hindi na siya magtanong pagkatapos"],a:1,e:"Dapat <b>naiintindihan ng client ang payment terms</b> bago siya magbayad, para walang sorpresa."},
+{q:"Sa reservation form, alin ang dapat i-double check?",o:["Buong pangalan, contact details, at employer lang","Pangalan, social media account, at napiling unit","Buong pangalan, contact, marital status, at unit","Contact details, bank account, at napiling unit"],a:2,e:"I-check ang <b>complete name, contact details, marital status, at chosen unit</b>."},
+{q:"Sa Step 3, saan ipapasa ang transmittal form?",o:["Sa Pag-IBIG branch","Sa admin ng developer","Sa team leader mo","Sa INFOTXT ng Zonal"],a:3,e:"Ipasa ang <b>transmittal form sa INFOTXT ng Zonal</b>."},
+{q:"Para saan ang transmittal form?",o:["Para ma-compute ang commission ng agent sa unit","Para makita kung anong documents ang pending","Para ma-schedule ang house inspection","Para ma-request ang loan take-out"],a:1,e:"Dito makikita kung <b>anong documents ang naipasa</b> at kung <b>ano pa ang pending</b>."},
+{q:"Sa Step 4, saan ibinabase ang monthly down payment o equity ng client?",o:["Sa gustong halaga ng client","Sa computation ng Pag-IBIG","Sa schedule ng developer","Sa usapan ng agent at client"],a:2,e:"Ang monthly down payment ay base sa <b>developer schedule</b>."},
+{q:"Sa Step 5, paano dapat i-check ang Pag-IBIG requirements ng client?",o:["Kumpleto ang bilang at may pirma ang bawat pahina nito","Kumpleto, malinaw, updated, at pare-pareho ang info","Kumpleto at naka-notarize ang lahat ng kopya","Kumpleto, at developer na ang bahala sa iba"],a:1,e:"Siguraduhing <b>complete, readable, updated, at consistent</b> ang personal information sa lahat ng documents."},
+{q:"Sa Step 6, kanino ka dapat makipag-coordinate tungkol sa status ng loan application?",o:["Sa Pag-IBIG branch","Sa team leader lang","Sa developer","Sa bangko ng client"],a:2,e:"Makipag-coordinate sa <b>developer</b> tungkol sa status ng application."},
+{q:"Kapag may additional requirements sa loan application, ano ang dapat mong gawin?",o:["Hintaying ang developer ang magsabi","I-inform agad ang client tungkol dito","Ikaw na ang gumawa ng kulang na papeles","I-submit muna ang iba, saka sabihin"],a:1,e:"Kapag may additional requirements, <b>i-inform agad ang client</b> para hindi ma-delay ang loan."},
+{q:"Ano ang \"loan take-out\"?",o:["Pag-approve ng Pag-IBIG sa loan application ng client","Pag-submit ng loan application sa Pag-IBIG","Pag-release ng loan para mabayaran ang property","Pagbayad ng huling hulog sa equity ng unit"],a:2,e:"Ang loan take-out ay ang <b>pag-release ng loan proceeds</b> para mabayaran ang property. Iba ito sa approval at sa pag-submit."},
+{q:"Sa Step 8 (House Inspection), alin ang dapat i-check?",o:["Pinto, bintana, at ang kulay ng pintura sa loob lang","Pinto, bintana, dingding, sahig, at electrical","Kusina, banyo, at landscaping lang","Sukat ng lote at floor area lang"],a:1,e:"I-check ang <b>doors, windows, walls, flooring, electrical fixtures</b>, at iba pang features ng unit."},
+{q:"Ano ang dapat i-confirm bago mag-move in ang client?",o:["Bayad na ang commission ng agent","Na-release na ang titulo sa pangalan niya","Kumpleto na ang turnover requirements","Tapos na ang buong amortization niya"],a:2,e:"Bago mag-move in, i-confirm na <b>kumpleto na ang turnover requirements</b>."}];
+(function(){const fix=(lv,n,o,a)=>{const q=L[lv].qs[n-1];q.o=o;q.a=a};
+// Basic (L[1])
+fix(1,1,["RFO = tapos na at puwede nang lipatan; Pre-selling = ginagawa pa","RFO = may titulo na agad; Pre-selling = wala pang building permit","RFO = cash lang ang bayad; Pre-selling = puwedeng i-loan sa Pag-IBIG","RFO = model house lang; Pre-selling = actual unit na itinatayo pa"],0);
+fix(1,2,["Reservation = pang-hold ng unit; Amortization = buwanang hulog sa loan","Reservation = unang hulog sa loan; Amortization = buwanang hulog sa equity","Reservation = refundable deposit; Amortization = monthly association dues","Reservation = bayad sa titulo; Amortization = buwanang hulog sa developer"],0);
+// Intermediate (L[2])
+fix(2,2,["Alamin kung anong detalye ang kulang, tapos mag-set ng follow-up","Bigyan siya ng space at hintaying siya mismo ang mag-message ulit","Sabihing may ibang buyer na interesado sa parehong unit ngayon","Ipadala ulit ang brochure at pricelist para may mabasa siya"],0);
+fix(2,6,["Ang project na malapit sa'yo, at isang project muna","Ang pinakamahal na project para mas malaki ang kita","Lahat ng project para maraming mapagpilian ang buyer","Ang project na pinaka-trending sa Facebook ngayon"],0);
+fix(2,7,["Age at basic salary, para makita kung pasok sa income","Trabaho, ilang anak, at kung saan sila nag-aaral","Saan siya nakatira at magkano ang renta niya ngayon","Gaano siya kabilis mag-reserve at magkano ang ipon niya"],0);
+// Advanced (L[3])
+fix(3,2,["Magpa-assist sa team leader o senior agent","Ituloy mag-isa at sagutin ang alam mo lang","Ipa-reschedule hanggang kabisado mo na lahat","Ipaubaya ang buyer sa in-house agent ng site"],0);
+fix(3,3,["Mag-follow up after 1–2 araw gamit ang magaan na tanong","Mag-message ulit agad ngayong araw para mapansin niya agad","Hintaying siya ang mag-message dahil busy siguro siya","Ipadala ulit ang computation na may kasamang promo"],0);
+fix(3,5,["Ipaliwanag kung bakit kailangan, tapos itanong nang magalang","Huwag itanong at hintaying siya mismo ang magsabi nito","Itanong sa dulo na lang, kapag magre-reserve na siya","Tingnan sa FB profile niya para hindi na kailangang itanong pa"],0);
+fix(3,6,["Huwag siraan; i-compare nang patas ang inclusions at terms","Ipakita ang mga reklamo ng buyers sa kabilang developer","Mag-offer agad ng discount para matapatan ang presyo nila","Sabihing mas maganda ang location kaya sulit ang dagdag na bayad"],0);
+fix(3,7,["Itanong kung may representative siya dito na mag-tripping","Ipa-reserve agad sa personal account mo para mabilis","Hintayin siyang umuwi sa Pilipinas bago ituloy ang usapan","Ipadala ang video tour at ipa-reserve online agad-agad"],0);
+fix(3,8,["Maging honest at mag-offer ng options sa Cavite na pasok","Ipakita ang condo sa Manila kahit mas mataas ang monthly","Sabihing mag-ipon muna siya ng ilang taon bago bumili","Ipakita ang lot-only sa Manila na pasok sa budget niya"],0);
+})();
 const app=document.getElementById("app");
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let agent="",unlocked=0,passed=[],cur=null,idx=0,score=0,miss=[],items=[],answered=false;
@@ -264,6 +302,11 @@ const M2=[
 {q:"Sa Step 4, magkano ang monthly amortization sa 30 years?",o:["₱14,476","₱16,567","₱41,359","₱17,184"],a:0,e:"₱14,476. Ang ₱41,359 ay ang required income."},
 {q:"Sa Step 2, sabihin sa buyer na kasama na ang reservation fee sa downpayment.",o:TF,a:0,tf:1,e:"Tama. \"Kasama na ang ₱12,000 na reservation, kaya ₱99,400 na lang ang babayaran.\""}]}
 ];
+/* ===== Google Sheet tracking (Apps Script web app) ===== */
+const SHEET_URL="";
+function devId(){try{let d=localStorage.getItem("etg-dev");if(!d){d=Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("etg-dev",d)}return d}catch(e){return""}}
+function track(ev,data){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({ev,agent,device:devId(),time:new Date().toISOString(),...data})})}catch(e){}}
+let attempts={};
 /* ===== Empress Academy engine v3: modules with video + random quiz, library after certificate ===== */
 const KEY="etg-progress",KEY3="etg-v3";
 const tagLv=(l,lv)=>l.qs.map((q,k)=>({...q,lv,code:l.name[0]+(k+1)}));
@@ -278,7 +321,7 @@ function drawM1(){const pick=(a,n)=>sh(a).slice(0,n);
   const restLv=[...M1.lv.Basic,...M1.lv.Intermediate,...M1.lv.Advanced].filter(q=>!usedLv.has(q.code));
   return sh([...pick(M1.core,10),...lv,...pick(restLv,1)])}
 // Course order: Module 1, then Module 2 episodes
-const UNITS=[{id:"m1",mod:"Module 1",name:M1.title,kind:"yt",src:M1.yt,draw:drawM1,n:M1N}]
+const UNITS=[{id:"m1",mod:"Module 1 · Pag-IBIG Housing Loan",name:M1.title,kind:"yt",src:M1.yt,draw:drawM1,n:M1N}]
   .concat(M2.map((e,i)=>({id:"m2e"+(i+1),mod:"Module 2 · Computation Sheet",name:e.name,kind:"mp4",src:e.vid,
     draw:()=>sh(M2[i].qs.map((q,k)=>({...q,code:"E"+(i+1)+"-"+(k+1)}))).slice(0,M2N),n:M2N})));
 let done=[];
@@ -298,10 +341,10 @@ else h+=`<p class="sub">Panoorin ang video ng bawat lesson, tapos sagutin ang qu
 let lastMod="";h+=`<div class="levels">`;
 UNITS.forEach((u,i)=>{if(u.mod!==lastMod){if(lastMod)h+=`</div><div class="levels">`;h+=`<p class="tag" style="margin:6px 0 0">${u.mod}</p>`;lastMod=u.mod}
 const lock=!isOpen(i),d=isDone(i);
-h+=`<button class="lv ${d?"done":""}" ${lock?"disabled":""} data-i="${i}"><span><b>${u.name}</b><small>Video + ${u.n} tanong</small></span><span class="st">${d?"Perfect ✓":lock?"Naka-lock":"Simulan"}</span></button>`});
+h+=`<button class="lv ${d?"done":""}" ${lock?"disabled":""} data-i="${i}"><span><b>${u.name}</b></span><span class="st">${d?"Perfect ✓":lock?"Naka-lock":"Simulan"}</span></button>`});
 h+=`</div>`;app.innerHTML=h;
 const cv=document.getElementById("cv");if(cv)cv.onclick=cert;const lb=document.getElementById("lib");if(lb)lb.onclick=()=>library(0);
-document.getElementById("chg").onclick=e=>{e.preventDefault();agent="";done=[];save();nameScreen()};
+document.getElementById("chg").onclick=e=>{e.preventDefault();agent="";done=[];save();try{["etg-cert-sent","etg-no","etg-date"].forEach(k=>localStorage.removeItem(k))}catch(x){}nameScreen()};
 app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>lesson(+b.dataset.i))}
 function player(u,id){return u.kind==="yt"
 ?`<div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:8px 0 12px"><iframe src="https://www.youtube-nocookie.com/embed/${u.src}?rel=0&playsinline=1" title="${esc(u.name)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="note" style="margin-top:0">Hindi nagpe-play? <a href="https://youtu.be/${u.src}" target="_blank" rel="noopener" style="color:var(--pri)">Panoorin sa YouTube ↗</a></p>`
@@ -324,6 +367,7 @@ app.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(q.opts[k].c)b.cl
 document.getElementById("fb").innerHTML=`<div class="exp"><b>${ok?"Tama!":"Mali."}</b>${ok?"":` <span style="color:var(--ok)">Tamang sagot: ${q.opts.find(o=>o.c).t}.</span>`} ${q.e||""}</div><button class="btn" id="nx">${idx<N-1?"Susunod":"Tingnan ang resulta"}</button>`;
 document.getElementById("nx").onclick=()=>{idx++;idx<N?show():finish()};document.getElementById("nx").focus()}
 function finish(){const N=items.length,perfect=score===N,u=UNITS[cur],last=cur===UNITS.length-1;
+attempts[u.id]=(attempts[u.id]||0)+1;track("quiz",{lesson:u.mod+" · "+u.name,score,total:N,passed:perfect?"YES":"NO",attempt:attempts[u.id]});
 if(perfect&&!done.includes(u.id)){done.push(u.id);save()}
 const fin=allDone();
 let h=`<div class="res"><div class="n">${score}/${N}</div><p><b>${perfect?(fin?"Perfect! Tapos mo na ang buong Empress Academy.":"Perfect! Na-unlock mo na ang susunod na lesson."):`Hindi pa perfect. Kailangan ng ${N}/${N} para makausad. Iba-iba ang lalabas na tanong sa susunod na attempt.`}</b></p></div>`;
@@ -343,6 +387,7 @@ document.getElementById("pv").onclick=()=>library(i-1);document.getElementById("
 app.querySelectorAll(".lv").forEach(b=>b.onclick=()=>library(+b.dataset.k))}
 function cert(){let d=localStorage&&0;let dt;try{dt=localStorage.getItem("etg-date")}catch(e){}if(!dt){dt=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});try{localStorage.setItem("etg-date",dt)}catch(e){}}
 let no;try{no=localStorage.getItem("etg-no")}catch(e){}if(!no){no="EA-"+new Date().getFullYear()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();try{localStorage.setItem("etg-no",no)}catch(e){}}
+try{if(!localStorage.getItem("etg-cert-sent")){track("certificate",{certNo:no,completed:dt,lessons:done.length});localStorage.setItem("etg-cert-sent","1")}}catch(e){}
 app.innerHTML=`<div class="cert"><img class="wm" src="${EMP}" alt=""><div class="logos"><img class="z" src="${ZON}" alt="Zonal Realty"></div><div class="k">TEAM EMPRESS</div><h2>Certificate of Completion</h2><div class="rule"></div><p style="margin:10px 0 0">This certificate is proudly presented to</p><div class="nm">${esc(agent)}</div><p style="margin:8px 0;white-space:nowrap;font-size:clamp(.62rem,3.3vw,1rem)">for successfully completing, with perfect scores, the</p><b style="font:700 1rem Georgia,serif">Empress Academy</b><div class="rule"></div><p style="font-size:.88rem;margin:4px 0 0">Ready for supervised selling and buyer conversations.</p><div class="foot"><div class="sg"><img src="${SIG}" alt="Signature"><div><b>Florence Christine Alvarez</b><br>Team Empress</div></div><div class="dt"><span>Date Completed</span><b>${dt}</b></div></div><div class="no">Certificate No. ${no}</div></div>
 <p class="sub" style="text-align:center">I-screenshot ang certificate at ipadala sa team leader mo.</p><button class="btn alt" id="bk">Bumalik sa menu</button>`;document.getElementById("bk").onclick=home}
 
