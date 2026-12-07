@@ -137,7 +137,7 @@ document.getElementById("pwF").onsubmit=async function(e){e.preventDefault();var
 <div class="btns">
 <button id="todayBtn" style="display:none;background:#1f4e8c;border-color:#1f4e8c;color:#fff">📅 Today's cards</button><button class="pri" id="autoBtn" style="background:#2e7d4f;border-color:#2e7d4f;color:#fff">⚡ Auto card</button><button class="pri" id="dlPng">⬇ Download PNG</button>
 <button id="anim">▶ Preview animation</button>
-<button id="rec">🎬 Make video (8s)</button> <button id="shufMainB" onclick="shufMain()">🔀 Shuffle main photo</button> <button id="shufSmB" onclick="shufSm()">🔀 Shuffle 3 small photos</button>
+<button id="rec">🎬 Make video (8s)</button> <button id="shufMainB" onclick="shufMain()">🔀 Shuffle main photo</button> <button id="shufSmB" onclick="shufSm()">🔀 Shuffle 3 small photos</button><button id="shufAgB" onclick="shufAg()">🔀 Shuffle agent's photo</button>
 </div>
 <div id="vout"><video id="vid" controls playsinline></video><div class="btns" style="margin-top:6px"><button class="pri" id="dlVid">⬇ Download video</button></div></div>
 
@@ -659,7 +659,7 @@ async function shufSm(){if(!cur)return;if(!LIBIMG[libKey(cur)])await applyLib(fa
 const AGL={},AGBAG={};
 async function agList(dir){if(AGL[dir])return AGL[dir];const L=[];for(let n=1;n<=10;n++){const im=await new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src='photos/agents/'+dir+'/'+n+'.png'});if(im)L.push(im);else if(n>1)break}AGL[dir]=L;return L}
 async function agPick(dir){const L=await agList(dir);if(!L.length)return null;let b=AGBAG[dir];if(!b||!b.length){b=AGBAG[dir]=L.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(L.length>1&&b[b.length-1]===AGBAG['_last_'+dir])b.unshift(b.pop())}const k=b.pop();AGBAG['_last_'+dir]=k;return L[k]}
-async function agShuffle(){const tm=await loadTeam(),k=teamIdx(tm);if(k<0||!tm[k].dir)return;const im=await agPick(tm[k].dir);if(im){agImg=im;agOrig=im}}
+window.shufAg=async()=>{const tm=await loadTeam(),k=teamIdx(tm);if(k<0||!tm[k].dir){alert("Walang team photos para sa agent na ito. Pumili ng profile o ilagay ang name mo sa 👤 My profile.");return}await agShuffle();draw()};async function agShuffle(){const tm=await loadTeam(),k=teamIdx(tm);if(k<0||!tm[k].dir)return;const im=await agPick(tm[k].dir);if(im){agImg=im;agOrig=im}}
 $('autoBtn').onclick=async()=>{if(!cur)return;await applyLib(true);await agShuffle();
  const good=LAYOUTS.map(l=>l[0]);$('layout').value=good[Math.floor(Math.random()*good.length)];
  KORD=null;nextKick();ORD=null;capIdx=0;genText();draw()};
