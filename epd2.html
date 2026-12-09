@@ -150,7 +150,8 @@ document.getElementById("pwF").onsubmit=async function(e){e.preventDefault();var
 <div style="display:flex;justify-content:space-between;align-items:center"><h4>💬 Messenger details (full)</h4><span class="muted">For DM / Messenger only — huwag i-post</span></div>
 <label style="font-size:12px"><input type="checkbox" id="dmOthers" checked onchange="genDm()"> Isama ang ibang models sa project</label>
 <pre id="dmOut" contenteditable="true" style="white-space:pre-wrap"></pre>
-<div class="btns"><button id="dmCopy" class="pri" onclick="navigator.clipboard.writeText($('dmOut').innerText).then(()=>{this.textContent='✅ Copied';setTimeout(()=>this.textContent='📋 Copy details',1500)})">📋 Copy details</button><button onclick="genDm()">🔄 Generate</button></div>
+<div class="btns"><button id="dmCopy" class="pri" onclick="navigator.clipboard.writeText($('dmOut').innerText).then(()=>{this.textContent='✅ Copied';setTimeout(()=>this.textContent='📋 Copy details',1500)})">📋 Copy details</button><button onclick="genDm()">🔄 Generate</button><button onclick="dmImg()">🖼 Make image (with photo)</button></div>
+<div id="dmImgW" style="display:none;margin-top:8px"><img id="dmImgP" style="width:100%;border-radius:8px;display:block"><div class="btns" style="margin-top:6px"><button class="pri" onclick="dmImgDl()">⬇ Download image</button><button onclick="dmImgCp(this)">📋 Copy image</button></div></div>
 </div>
 <div class="capbox" style="display:none">
 <div style="display:flex;justify-content:space-between;align-items:center"><h4>50 hooks (same order as captions)</h4><button id="hookTog">👁 Show hooks</button></div><div id="hookBody" style="display:none"><pre id="hooks"></pre>
@@ -667,6 +668,28 @@ async function agList(dir){if(AGL[dir])return AGL[dir];const L=[];for(let n=1;n<
 async function agPick(dir){const L=await agList(dir);if(!L.length)return null;let b=AGBAG[dir];if(!b||!b.length){b=AGBAG[dir]=L.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(L.length>1&&b[b.length-1]===AGBAG['_last_'+dir])b.unshift(b.pop())}const k=b.pop();AGBAG['_last_'+dir]=k;return L[k]}
 window.shufAg=async()=>{const tm=await loadTeam(),k=teamIdx(tm);if(k<0||!tm[k].dir){alert("Walang team photos para sa agent na ito. Pumili ng profile o ilagay ang name mo sa 👤 My profile.");return}await agShuffle();draw()};async function agShuffle(){const tm=await loadTeam(),k=teamIdx(tm);if(k<0||!tm[k].dir)return;const im=await agPick(tm[k].dir);if(im){agImg=im;agOrig=im}}
 
+
+function dmImg(){genDm();const txt=$('dmOut').innerText.split('\n'),W=1080,P=56,NAVY='#0f1f3d',GOLD='#c9960f';
+ const c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;
+ const F='"Segoe UI",Arial,sans-serif';g.font='34px '+F;
+ const wrap=(t,f,mw)=>{g.font=f;const out=[];let line='';for(const w of t.split(' ')){const tt=line?line+' '+w:w;if(g.measureText(tt).width>mw&&line){out.push(line);line=w}else line=tt}out.push(line);return out};
+ const body=[];txt.slice(2).filter(l=>!l.startsWith('— ')).forEach(l=>{if(!l.trim()){body.push({gap:1});return}const head=/^[^\w•—]*\S.*:$/.test(l)&&!l.startsWith('•');const f=(head?'bold 36px ':'32px ')+F;wrap(l,f,W-2*P).forEach(x=>body.push({t:x,f,head,sig:l.startsWith('—')}))});
+ const sms=sm.filter(Boolean),HH=170,PH=ph[0]?640:0,SH=sms.length?250:0,BH=body.reduce((a,b)=>a+(b.gap?18:b.head?54:46),0),FH=110;
+ c.height=HH+PH+(SH?SH+12:0)+BH+P*2+FH;
+ g.fillStyle='#fff';g.fillRect(0,0,W,c.height);
+ g.fillStyle=NAVY;g.fillRect(0,0,W,HH);
+ try{if(zl&&zl.complete&&zl.width){const h=70,w=zl.width*h/zl.height;g.filter='brightness(0) invert(1)';g.drawImage(zl,P,22,w,h);g.filter='none'}}catch(e){}
+ g.fillStyle=GOLD;g.font='bold 46px '+F;g.fillText((txt[0]||'').replace(/^\S+\s/,''),P,138);
+ g.fillStyle='#d8e0ee';g.font='28px '+F;const loc=(txt[1]||'').replace(/^\S+\s/,'');g.textAlign='right';g.fillText(loc,W-P,60);g.textAlign='left';
+ const cover=(im,x,y,w,h)=>{const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)};
+ let y=HH;if(PH){cover(ph[0],0,y,W,PH);y+=PH}
+ if(SH){y+=12;const n=sms.length,gw=(W-2*P-(n-1)*12)/n;sms.forEach((im,i)=>{g.save();g.beginPath();g.roundRect(P+i*(gw+12),y,gw,SH,14);g.clip();cover(im,P+i*(gw+12),y,gw,SH);g.restore()});y+=SH}
+ y+=P;body.forEach(b=>{if(b.gap){y+=18;return}y+=b.head?54:46;g.font=b.f;g.fillStyle=b.head?GOLD:b.sig?NAVY:'#1d2433';g.fillText(b.t,P,y-12)});
+ y+=P;g.fillStyle=NAVY;g.fillRect(0,c.height-FH,W,FH);g.fillStyle='#fff';g.font='bold 32px '+F;g.textAlign='center';
+ const ag=String($('agent').value||'').trim(),pn=String($('phone').value||'').trim();g.fillText(['📞 For inquiries',ag,pn].filter(Boolean).join(' · '),W/2,c.height-FH/2+11);g.textAlign='left';
+ window.DMC=c;$('dmImgP').src=c.toDataURL('image/jpeg',.92);$('dmImgW').style.display='block'}
+function dmImgDl(){if(!window.DMC)return;const a=document.createElement('a');a.download=((cur&&cur.name)||'details').replace(/\W+/g,'_')+'_messenger.jpg';a.href=DMC.toDataURL('image/jpeg',.92);a.click()}
+function dmImgCp(b){if(!window.DMC)return;DMC.toBlob(bl=>{navigator.clipboard.write([new ClipboardItem({'image/png':bl})]).then(()=>{b.textContent='✅ Copied';setTimeout(()=>b.textContent='📋 Copy image',1500)}).catch(()=>alert('Hindi ma-copy sa browser na ito — gamitin ang ⬇ Download image.'))},'image/png')}
 /* ---------- 💬 Messenger details ---------- */
 function genDm(){const o=$('dmOut');if(!o)return;const p=cur;if(!p){o.textContent='Pumili muna ng property.';return}
  const v=x=>x!=null&&String(x).trim()!==''&&!/^(null|not shown|n\/a)$/i.test(String(x).trim()),L=[];
