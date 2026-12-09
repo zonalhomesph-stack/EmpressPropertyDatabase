@@ -146,6 +146,12 @@ document.getElementById("pwF").onsubmit=async function(e){e.preventDefault();var
 <pre id="cap"></pre>
 <div class="btns"><button id="capCopy" class="pri">📋 Copy caption</button><button id="capShuf">🎲 Shuffle</button><button id="capPrev">← Prev</button><button id="capNext">Next version →</button></div>
 </div>
+<div class="capbox" id="dmBox">
+<div style="display:flex;justify-content:space-between;align-items:center"><h4>💬 Messenger details (full)</h4><span class="muted">For DM / Messenger only — huwag i-post</span></div>
+<label style="font-size:12px"><input type="checkbox" id="dmOthers" checked onchange="genDm()"> Isama ang ibang models sa project</label>
+<pre id="dmOut" contenteditable="true" style="white-space:pre-wrap"></pre>
+<div class="btns"><button id="dmCopy" class="pri" onclick="navigator.clipboard.writeText($('dmOut').innerText).then(()=>{this.textContent='✅ Copied';setTimeout(()=>this.textContent='📋 Copy details',1500)})">📋 Copy details</button><button onclick="genDm()">🔄 Generate</button></div>
+</div>
 <div class="capbox" style="display:none">
 <div style="display:flex;justify-content:space-between;align-items:center"><h4>50 hooks (same order as captions)</h4><button id="hookTog">👁 Show hooks</button></div><div id="hookBody" style="display:none"><pre id="hooks"></pre>
 <div class="btns"><span class="muted">Hook #</span><input type="number" id="hookN" value="1" min="1" max="50" style="width:60px"><button id="hookUse">Use on card</button><button id="hooksCopy">📋 Copy hooks</button></div></div>
@@ -613,7 +619,7 @@ function genCaps(){const{d,A}=angles(),lo=true;/* 40% Tagalog / 60% English mix:
   L.push('',a[6],'',pick(CTAS.lo,v));return{t:L.join('\n')+'\n\n'+ht,w:a[0]}});
  return{out,hk:A.map(a=>a[2])}}
 const WN={EDU:'Education',MIRROR:'Mirror-holding',LIFE:'Lifestyle',INV:'Investment'};
-function genText(){if(!cur){$('cap').textContent='Pumili muna ng property sa kaliwa.';return}const{out,hk}=genCaps();const n=capIdx%out.length,o=out[n];
+function genText(){try{genDm()}catch(e){}if(!cur){$('cap').textContent='Pumili muna ng property sa kaliwa.';return}const{out,hk}=genCaps();const n=capIdx%out.length,o=out[n];
  $('cap').textContent=o.t;$('capmeta').textContent=`Version ${n+1}/${out.length} · ${WN[o.w]} · 40% Tagalog / 60% English`;
  $('hooks').textContent=hk.map((h,i)=>`${i+1}. ${h}`).join('\n');$('hookN').max=hk.length}
 function copy(t,btn){const ok=()=>{const o=btn.textContent;btn.textContent='✓ Copied';setTimeout(()=>btn.textContent=o,1200)};const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);const r=document.execCommand('copy');x.remove();if(r){ok();return}}catch(e){}prompt('Copy the caption (Ctrl+C / long-press):',t)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
@@ -660,6 +666,32 @@ const AGL={},AGBAG={};
 async function agList(dir){if(AGL[dir])return AGL[dir];const L=[];for(let n=1;n<=10;n++){const im=await new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src='photos/agents/'+dir+'/'+n+'.png'});if(im)L.push(im);else if(n>1)break}AGL[dir]=L;return L}
 async function agPick(dir){const L=await agList(dir);if(!L.length)return null;let b=AGBAG[dir];if(!b||!b.length){b=AGBAG[dir]=L.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(L.length>1&&b[b.length-1]===AGBAG['_last_'+dir])b.unshift(b.pop())}const k=b.pop();AGBAG['_last_'+dir]=k;return L[k]}
 window.shufAg=async()=>{const tm=await loadTeam(),k=teamIdx(tm);if(k<0||!tm[k].dir){alert("Walang team photos para sa agent na ito. Pumili ng profile o ilagay ang name mo sa 👤 My profile.");return}await agShuffle();draw()};async function agShuffle(){const tm=await loadTeam(),k=teamIdx(tm);if(k<0||!tm[k].dir)return;const im=await agPick(tm[k].dir);if(im){agImg=im;agOrig=im}}
+
+/* ---------- 💬 Messenger details ---------- */
+function genDm(){const o=$('dmOut');if(!o)return;const p=cur;if(!p){o.textContent='Pumili muna ng property.';return}
+ const v=x=>x!=null&&String(x).trim()!==''&&!/^(null|not shown|n\/a)$/i.test(String(x).trim()),L=[];
+ const loc=[p.brgy,p.city,p.prov].filter(v).join(', ');
+ L.push('🏡 '+p.name+(p.dev?' by '+p.dev:''));
+ if(loc)L.push('📍 '+loc);
+ L.push('🏠 '+[p.model||p.type,p.position&&p.position!=='Inner'?p.position+' unit':p.position].filter(v).join(' · '));
+ const sp=[v(p.lot)?'Lot Area: '+p.lot:'',v(p.floor)?'Floor Area: '+p.floor:'',v(p.beds)?p.beds:'',v(p.toilet)?p.toilet:'',v(p.status)?p.status:''].filter(Boolean);if(sp.length)L.push(sp.join(' · '));
+ L.push('');L.push('💰 '+((p.financing||[]).join(' / ')||'Financing')+' Computation:');
+ const row=(k,x)=>{if(v(x))L.push('• '+k+': '+x)};
+ row('Total Contract Price',p.tcp);
+ if(v(p.notes)){const m=p.notes.match(/misc[^₱]*₱\s*([\d,]+\.?\d*)/i);if(m)L.push('• Miscellaneous Fee: ₱ '+m[1]);const t=p.notes.match(/total package price[^₱]*₱\s*([\d,]+\.?\d*)/i);if(t)L.push('• Total Package Price: ₱ '+t[1])}
+ row('Loanable Amount',p.loanable);row('Reservation Fee',p.reservation);row('Down Payment / Equity',p.dp);
+ if(v(p.monthlyDp))L.push('• Monthly DP: '+p.monthlyDp+(v(p.dpMonths)?' × '+p.dpMonths+' months':''));
+ const T=[['term30','30 yrs'],['term25','25 yrs'],['term20','20 yrs'],['term15','15 yrs'],['term10','10 yrs'],['term5','5 yrs']].filter(([k])=>v(p[k]));
+ if(p.financeGroups&&p.financeGroups.length){p.financeGroups.forEach(g=>{L.push('');L.push(g.label+':');if(v(g.loanable))L.push('• Loanable Amount: '+g.loanable);if(v(g.misc))L.push('• Miscellaneous Fee: '+g.misc);(g.terms||[]).forEach(t=>L.push('• Monthly Amort ('+t.label+'): '+t.amort+(v(t.income)?' · Min. income '+t.income:'')))})}
+ else if(T.length){L.push('');L.push('📆 Monthly Amortization:');T.forEach(([k,l])=>L.push('• '+l+': '+p[k]+(k==='term30'&&v(p.income30)?' · Min. income '+p.income30:'')))}
+ else if(v(p.income30))L.push('• Min. Net Disposable Income: '+p.income30);
+ const hl=String(p.highlights||'').replace(/\\n/g,'\n').split('\n').map(x=>x.trim()).filter(x=>x&&!/pricelist|dated|extracted|cheapest/i.test(x));
+ if(hl.length){L.push('');L.push('✨ Highlights:');hl.slice(0,6).forEach(h=>L.push('• '+h))}
+ if($('dmOthers')&&$('dmOthers').checked){const seen=new Set([p.id]),oth=PROPS.filter(q=>q.name===p.name&&!seen.has(q.id)&&(seen.add(q.id),true)).slice(0,8);
+  if(oth.length){L.push('');L.push('🏘 Other models sa '+p.name+':');oth.forEach(q=>L.push('• '+[q.model||q.type,q.position].filter(v).join(' ')+(v(q.tcp)?' — TCP '+q.tcp:'')+(v(q.term30)?' · '+q.term30+'/mo':'')))}}
+ L.push('');L.push('Prices may change without prior notice. Message me para sa tripping schedule at updated computation. 😊');
+ const ag=String($('agent').value||'').trim(),ph=String($('phone').value||'').trim();if(ag||ph){L.push('');L.push('— '+[ag,ph].filter(Boolean).join(' · '))}
+ o.textContent=L.join('\n')}
 $('autoBtn').onclick=async()=>{if(!cur)return;await applyLib(true);await agShuffle();
  const good=LAYOUTS.map(l=>l[0]);$('layout').value=good[Math.floor(Math.random()*good.length)];
  KORD=null;nextKick();ORD=null;capIdx=0;genText();draw()};
